@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Lazy Galaxy Games — Indie game studio</title>
-  <meta name="description" content="Lazy Galaxy (Lazy Galaxy Games) is an independent game studio crafting games you'll want to come back to: 39 games on Google Play, and Detonauts, a 3v3 hero shooter, coming next.">
+  <meta name="description" content="Lazy Galaxy (Lazy Galaxy Games) is an independent game studio crafting games you'll want to come back to: 39 games on Google Play, plus Dune Raider, Turret Express and two new ship games in development.">
   <link rel="canonical" href="https://lazygalaxygames.com/">
 
   <!-- icons: real image files so Google can show the logo next to search results -->
@@ -19,11 +19,11 @@
   <meta property="og:url" content="https://lazygalaxygames.com/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Lazy Galaxy Games — Indie game studio">
-  <meta property="og:description" content="Indie studio crafting games you'll want to come back to. New: Detonauts, a 3v3 hero shooter.">
+  <meta property="og:description" content="Indie studio crafting games you'll want to come back to. New: Dune Raider, Turret Express, Ship Raider and Ship Battle.">
   <meta property="og:image" content="https://lazygalaxygames.com/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Lazy Galaxy — indie game studio, with a Detonauts gameplay shot">
+  <meta property="og:image:alt" content="Lazy Galaxy — indie game studio, with screenshots of four new games">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://lazygalaxygames.com/og-image.jpg">
 
@@ -104,7 +104,7 @@
         <span class="hint-fine">Click anywhere · <b>hold</b> for a black hole</span>
         <span class="hint-touch">Tap the stars</span>
       </p>
-      <a href="#featured" class="scroll-cue" aria-label="Scroll down"><span></span></a>
+      <a href="#featured" class="scroll-cue" data-featured-link aria-label="Scroll down"><span></span></a>
     </section>
 
     <!-- ============ FEATURED (driven by /featured/feature.js) ============ -->
@@ -125,9 +125,22 @@
       </div>
     </section>
 
-    <!-- ============ STUDIO PICKS (edit LG_PICKS in js/games.js) ============ -->
+    <!-- ============ LINEUP (row of new games, built by js/main.js when feature.js says layout: lineup) ============ -->
+    <section class="lineup" id="lineup" hidden>
+      <div class="wrap">
+        <div class="lineup-head reveal">
+          <p class="eyebrow lineup-kicker"><i></i><span id="lineup-kicker"></span></p>
+          <h2 class="section-title" id="lineup-title"></h2>
+          <p class="section-sub" id="lineup-desc"></p>
+        </div>
+        <ol class="lineup-list reveal" id="lineup-list"></ol>
+      </div>
+    </section>
+
     <!-- ============ SHOWCASE (cinematic layout, built by js/showcase.js when feature.js says layout: showcase) ============ -->
     <section class="showcase" id="showcase" hidden></section>
+
+    <!-- ============ STUDIO PICKS (edit LG_PICKS in js/games.js) ============ -->
 
     <section class="picks" id="picks" hidden>
       <div class="wrap">

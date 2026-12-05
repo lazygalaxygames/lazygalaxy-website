@@ -239,6 +239,64 @@ html.has-cursor input, html.has-cursor textarea { cursor: text !important; }
 }
 @media (max-width: 640px) { .picks-list { margin: 0 -16px; padding: 0 16px 8px; scroll-padding-inline: 16px; } .pick-name { font-size: 15px; } }
 
+/* ---------- lineup (featured: row of new games) ---------- */
+.lineup { padding: 120px 0 40px; }
+.lineup-head { margin-bottom: 48px; max-width: 720px; }
+.lineup-kicker { display: inline-flex; align-items: center; gap: 10px; }
+.lineup-kicker i { width: 7px; height: 7px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 10px var(--pink); animation: lu-pulse 2.2s ease-in-out infinite; }
+@keyframes lu-pulse { 50% { opacity: .35; transform: scale(.7); } }
+.lineup-list {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 28px;
+}
+.lu-card > a, .lu-card > div { display: block; text-decoration: none; color: var(--ink); }
+.lu-shot {
+  position: relative; aspect-ratio: 9 / 16; border-radius: 24px; overflow: hidden; background: var(--bg-2);
+  box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 30px 60px -30px rgba(0,0,0,.9);
+  transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s;
+}
+.lu-shot::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(7,5,26,.55) 0%, rgba(7,5,26,0) 22%, rgba(7,5,26,0) 78%, rgba(7,5,26,.35) 100%); }
+.lu-shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+  opacity: 0; transition: opacity 1.4s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+.lu-shot img.on { opacity: 1; }
+.lu-badge {
+  position: absolute; z-index: 1; top: 14px; left: 14px; display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 12px 7px 10px; border-radius: 999px; font: 600 10.5px/1 var(--display); letter-spacing: .14em; text-transform: uppercase;
+  color: #fff; background: rgba(7,5,26,.72); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14);
+}
+.lu-badge i { width: 6px; height: 6px; border-radius: 50%; flex: none; }
+.lu-badge.dev i { background: var(--pink); box-shadow: 0 0 8px var(--pink); animation: lu-pulse 2.2s ease-in-out infinite; }
+.lu-badge.live i { background: #5cf2a0; box-shadow: 0 0 8px #5cf2a0; }
+.lu-info { display: flex; gap: 14px; margin-top: 20px; }
+.lu-num { font: 500 12px/1.6 var(--display); color: var(--muted); letter-spacing: .08em; padding-top: 1px; }
+.lu-text { min-width: 0; }
+.lu-name { margin: 0; font: 700 18px/1.2 var(--display); letter-spacing: -.01em; }
+.lu-line { margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.lu-cta { display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--cyan); }
+.lu-cta span { display: inline-block; transition: transform .3s; }
+@media (hover: hover) {
+  .lu-card > a:hover .lu-shot { transform: translateY(-8px); box-shadow: 0 0 0 1px rgba(255,255,255,.22), 0 44px 70px -30px rgba(0,0,0,.95); }
+  .lu-card > a:hover .lu-shot img { transform: scale(1.04); }
+  .lu-card > a:hover .lu-cta span { transform: translateX(4px); }
+}
+.lu-card > a:focus-visible .lu-shot { transform: translateY(-8px); }
+@media (max-width: 1000px) {
+  .lineup { padding-top: 90px; }
+  .lineup-list {
+    display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin: 0 -20px; padding: 0 20px 8px; scroll-padding-inline: 20px; scrollbar-width: none;
+  }
+  .lineup-list::-webkit-scrollbar { display: none; }
+  .lu-card { flex: 0 0 clamp(200px, 62vw, 260px); min-width: 0; scroll-snap-align: start; }
+}
+@media (max-width: 640px) {
+  .lineup-list { margin: 0 -16px; padding: 0 16px 8px; scroll-padding-inline: 16px; }
+  .lu-name { font-size: 16px; }
+  .lu-info { gap: 10px; margin-top: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .lineup-kicker i, .lu-badge.dev i { animation: none; } }
+
 /* ---------- games river ---------- */
 .games { padding: 80px 0 100px; }
 .section-head { margin-bottom: 50px; }

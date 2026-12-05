@@ -15,9 +15,13 @@ featured/             THE FEATURED GAME  ← edit feature.js + drop images here
 ```
 
 ## Feature a game
-`featured/feature.js` has two layouts:
+`featured/feature.js` has three layouts:
 
-- `layout: showcase` — cinematic (currently Detonauts): a silent looping `hero_video`, `trailer:` lines that open
+- `layout: lineup` — (current) a row of games, one portrait screenshot each. One `game:` line per card:
+  `game: Name | live/dev | devgames/shot.webp | short line | Play Store link (optional)`.
+  `live` shows "Out now", `dev` shows "In development". Screenshots live in `featured/devgames/` (9:16, ~540x960).
+- `layout: showcase` — cinematic (was Detonauts; its setup is saved in `featured/detonauts/feature-detonauts.js`,
+  copy it back into `feature.js` to restore): a silent looping `hero_video`, `trailer:` lines that open
   a player with sound, `beat:` clips for each step of a round, `stat:` numbers that count up when the fuse blows,
   `moment:` clips, and an investor panel with `road:` roadmap lines. Media lives in `featured/detonauts/`.
   Every video needs a `.jpg` with the same name next to it (used as its still frame).

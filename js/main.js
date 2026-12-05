@@ -126,7 +126,7 @@
 
   /* ---------- featured (reads featured/feature.js) ---------- */
   function parseFeature(txt) {
-    const LISTS = ['point', 'beat', 'stat', 'moment', 'road', 'trailer'];
+    const LISTS = ['point', 'beat', 'stat', 'moment', 'road', 'trailer', 'game'];
     const data = {}; LISTS.forEach((k) => { data[k] = []; });
     txt.split(/\r?\n/).forEach((line) => {
       const l = line.trim();
@@ -171,6 +171,81 @@
         observeReveals();
         return;
       }
+
+      // lineup layout: a row of games with one portrait screenshot each
+      if ((f.layout || '').toLowerCase() === 'lineup') {
+        const games = f.game.map((l) => {
+          const [name, status, shot, line, link] = l.split('|').map((s) => (s || '').trim());
+          return { name, status, shot, line, link };
+        }).filter((g) => g.name);
+        if (!games.length) return hideFeatured();
+        $('#featured').hidden = true;
+        const sec = $('#lineup');
+        document.querySelectorAll('[data-featured-link]').forEach((a) => a.setAttribute('href', '#lineup'));
+        const badge = (s) => {
+          const k = (s || '').toLowerCase();
+          if (k === 'live') return ['live', 'Out now'];
+          if (k === 'dev' || !k) return ['dev', 'In development'];
+          return ['dev', s];
+        };
+        $('#lineup-kicker').textContent = f.kicker || '';
+        $('#lineup-title').innerHTML = esc(f.title) + (f.highlight ? ` <span class="grad">${esc(f.highlight)}</span>` : '');
+        $('#lineup-desc').textContent = f.description || '';
+        const lst = $('#lineup-list');
+        lst.style.setProperty('--n', Math.min(games.length, 4));
+        lst.innerHTML = games.map((g, i) => {
+          const [cls, label] = badge(g.status);
+          const inner = `
+            <div class="lu-shot">
+              ${list(g.shot).map((p, k) => `<img src="${esc(asset(p))}" alt="${esc(g.name)} gameplay${k ? ' ' + (k + 1) : ''}" loading="lazy" width="540" height="960"${k ? '' : ' class="on"'}>`).join('')}
+              <span class="lu-badge ${cls}"><i></i>${esc(label)}</span>
+            </div>
+            <div class="lu-info">
+              <span class="lu-num">${String(i + 1).padStart(2, '0')}</span>
+              <div class="lu-text">
+                <h3 class="lu-name">${esc(g.name)}</h3>
+                ${g.line ? `<p class="lu-line">${esc(g.line)}</p>` : ''}
+                ${g.link ? `<span class="lu-cta">Get it on Google Play <span aria-hidden="true">→</span></span>` : ''}
+              </div>
+            </div>`;
+          return `<li class="lu-card">${g.link
+            ? `<a href="${esc(g.link)}" target="_blank" rel="noopener">${inner}</a>`
+            : `<div>${inner}</div>`}</li>`;
+        }).join('');
+        sec.hidden = false;
+
+        // cards with 2+ screenshots crossfade through them; cards start a beat apart
+        // and only run while the section is on screen
+        const LU_SLIDE = 3600;
+        const decks = [...lst.querySelectorAll('.lu-shot')]
+          .map((el) => [...el.querySelectorAll('img')]).filter((d) => d.length > 1);
+        if (decks.length && !reduce) {
+          const pos = decks.map(() => 0);
+          let timers = [];
+          const step = (d) => {
+            const imgs = decks[d];
+            imgs[pos[d]].classList.remove('on');
+            pos[d] = (pos[d] + 1) % imgs.length;
+            imgs[pos[d]].classList.add('on');
+          };
+          const start = () => {
+            if (timers.length) return;
+            decks.forEach((_, d) => {
+              timers.push(setTimeout(() => {
+                step(d);
+                timers.push(setInterval(() => step(d), LU_SLIDE));
+              }, LU_SLIDE * 0.6 + d * 900));
+            });
+          };
+          const stop = () => { timers.forEach((t) => { clearTimeout(t); clearInterval(t); }); timers = []; };
+          if ('IntersectionObserver' in window) {
+            new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? start() : stop())), { threshold: 0.15 }).observe(lst);
+          } else start();
+        }
+        observeReveals();
+        return;
+      }
+
       const sec = $('#featured');
       sec.hidden = false;
       if (f.accent) sec.style.setProperty('--accent', f.accent);
